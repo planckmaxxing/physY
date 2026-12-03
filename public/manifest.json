@@ -1,8 +1,10 @@
 {
-  "name": "physY",
-  "short_name": "physY",
+  "id": "/",
+  "name": "Rabbit Hole",
+  "short_name": "Rabbit Hole",
   "description": "Interactive 3D global atlas of Physics, Engineering, AI, Math, Biology, Chemistry, Earth & Climate hubs, historical discoveries (1800 BCE–2045), offline packs, and space missions out to 1 light-day.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#050506",

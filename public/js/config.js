@@ -15,8 +15,8 @@ export function proxyUrl(url) {
 
 export const SUBJECT_CONFIG = {
   id: "physalts",
-  appName: "PhysALT",
-  tagline: "PhysALT",
+  appName: "Rabbit Hole",
+  tagline: "Rabbit Hole",
   storagePrefix: "physalts_v2_",
   dataFiles: {
     flagships: "./data/curated_flagships.json",

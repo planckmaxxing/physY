@@ -1,8 +1,9 @@
 {
-  "name": "physy",
+  "name": "rabbit-hole",
   "version": "2.2.0",
   "private": true,
-  "description": "physY — Global 3D interactive atlas of physics departments, national labs, mega-experiments, and academic career pathways.",
+  "homepage": "https://rabbit.planckmaxxing.com/",
+  "description": "Rabbit Hole — Global 3D interactive atlas of physics departments, national labs, mega-experiments, and academic career pathways.",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev_server.mjs",

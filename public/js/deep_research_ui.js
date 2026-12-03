@@ -536,12 +536,12 @@ export function renderDeepResearchModal(container, initialPayload = null, callba
       }
     });
     elResults.querySelector("#dr-download-md")?.addEventListener("click", () => {
-      const slug = (res.query || "physalt-research").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48);
+      const slug = (res.query || "rabbit-hole-research").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48);
       const blob = new Blob([`# ${res.query}\n\n${res.markdown || ""}\n`], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `physalt-${slug}.md`;
+      a.download = `rabbit-hole-${slug}.md`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       toast("Downloaded Markdown report");
@@ -622,7 +622,7 @@ export function renderDeepResearchModal(container, initialPayload = null, callba
       showKeyEditor = true;
       renderKeyPanel(true);
       elError.textContent =
-        "Paste a Google AI Studio API key above to run Gemini directly in physY — or switch to Open Discovery (free, includes arXiv & alphaXiv) or tap Gemini App ↗.";
+        "Paste a Google AI Studio API key above to run Gemini directly in Rabbit Hole — or switch to Open Discovery (free, includes arXiv & alphaXiv) or tap Gemini App ↗.";
       elError.classList.remove("hidden");
       return;
     }

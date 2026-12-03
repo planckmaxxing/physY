@@ -485,7 +485,7 @@ export async function downloadPack(packMetaOrId, onProgress) {
   const localUrl = packMeta.url || `./${relPath}`;
   let res = await fetch(localUrl).catch(() => null);
   if (!res || !res.ok) {
-    const remoteUrl = `https://planckmaxxing.github.io/physY/${relPath}`;
+    const remoteUrl = `https://rabbit.planckmaxxing.com/${relPath}`;
     res = await fetch(remoteUrl);
   }
   if (!res || !res.ok) {

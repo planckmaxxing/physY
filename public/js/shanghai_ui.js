@@ -271,7 +271,7 @@ export function renderShanghaiDeeperBreakdown(node, imp, eraScore) {
     ${arwuHtml}
     <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 space-y-2">
       <div class="flex items-center justify-between text-[13px]">
-        <span class="font-medium text-white">PhysALT Index · ${esc(imp.tierLabel)}</span>
+        <span class="font-medium text-white">Rabbit Hole Index · ${esc(imp.tierLabel)}</span>
         <span class="accent-text font-semibold tabular-nums">${eraScore} / 100</span>
       </div>
       ${pillars.map(p => `

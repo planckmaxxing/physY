@@ -1,6 +1,6 @@
 {
   "appId": "org.worldofphysics.app",
-  "appName": "physY",
+  "appName": "Rabbit Hole",
   "webDir": "public",
   "server": {
     "androidScheme": "https"

@@ -1,4 +1,4 @@
-name: Update physY Index & Deploy Web
+name: Update Rabbit Hole Index & Deploy Web
 
 on:
   push:

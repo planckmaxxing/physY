@@ -2711,27 +2711,27 @@ function renderAuditAndPrivacyModal(bodyEl) {
 
   document.getElementById("btn-exp-json")?.addEventListener("click", () => {
     downloadBlob(JSON.stringify({
-      meta: { name: "physY Dataset", exportedAt: new Date().toISOString() },
+      meta: { name: "Rabbit Hole Dataset", exportedAt: new Date().toISOString() },
       hubs: store.hubs,
       timelineEvents: store.timelineEvents,
       spaceMissions: store.spaceMissions
-    }, null, 2), "physalt_dataset.json", "application/json");
-    showToast("Exported physalt_dataset.json");
+    }, null, 2), "rabbit_hole_dataset.json", "application/json");
+    showToast("Exported rabbit_hole_dataset.json");
   });
 
   document.getElementById("btn-exp-kml")?.addEventListener("click", () => {
     const nodes = getVisibleGlobeNodes();
     const marks = nodes.map(n => `\n    <Placemark><name>${esc(n.name)}</name><description>${esc(n.summary)}</description><Point><coordinates>${n.lng},${n.lat},0</coordinates></Point></Placemark>`).join("");
-    const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>physY</name>${marks}\n</Document></kml>`;
-    downloadBlob(kml, "physalt.kml", "application/vnd.google-earth.kml+xml");
-    showToast("Exported physalt.kml");
+    const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Rabbit Hole</name>${marks}\n</Document></kml>`;
+    downloadBlob(kml, "rabbit_hole.kml", "application/vnd.google-earth.kml+xml");
+    showToast("Exported rabbit_hole.kml");
   });
 
   document.getElementById("btn-exp-csv")?.addEventListener("click", () => {
     const header = "name,city,country,entityType,branch,lat,lng,url";
     const rows = store.hubs.map(h => [h.name, h.city, h.country, h.entityType, h.branch, h.lat, h.lng, h.url].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
-    downloadBlob([header, ...rows].join("\n"), "physalt_hubs.csv", "text/csv");
-    showToast("Exported physalt_hubs.csv");
+    downloadBlob([header, ...rows].join("\n"), "rabbit_hole_hubs.csv", "text/csv");
+    showToast("Exported rabbit_hole_hubs.csv");
   });
 
   document.getElementById("btn-gdpr-export")?.addEventListener("click", () => {
@@ -3094,7 +3094,7 @@ function copyCurrentShareLink() {
   if (id.startsWith("sp-")) query = `?space=${encodeURIComponent(id.slice(3))}`;
   else query = `?hub=${encodeURIComponent(id)}`;
 
-  const base = location.protocol === "blob:" ? "https://planckmaxxing.github.io/physY/" : `${location.origin}${location.pathname}`;
+  const base = location.protocol === "blob:" ? "https://rabbit.planckmaxxing.com/" : `${location.origin}${location.pathname}`;
   const fullUrl = `${base}${query}`;
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(fullUrl).then(() => showToast("Share link copied")).catch(() => showToast(fullUrl));
