@@ -81,6 +81,8 @@ export function computeImpactScore(hub) {
   const awards = scoreAwards(hub);
 
   // Citation volume (log10 scale: 1k -> ~10, 100k -> ~16, 1M -> ~20, 30M -> 25)
+  const nirfBest = hub.nirf?.bestRank;
+  const nirfRankNum = typeof nirfBest === "number" ? nirfBest : (typeof nirfBest === "string" ? parseInt(nirfBest, 10) || 200 : null);
   let output = 0;
   if (citations > 0) {
     output = Math.min(25, Math.max(2, Math.round(((Math.log10(citations + 10) - 2) / 5.6) * 25)));
@@ -88,6 +90,8 @@ export function computeImpactScore(hub) {
     output = 19;
   } else if (hub.tier === "deeptech") {
     output = 16;
+  } else if (nirfRankNum != null) {
+    output = nirfRankNum <= 10 ? 18 : nirfRankNum <= 30 ? 15 : nirfRankNum <= 100 ? 12 : 9;
   } else {
     output = 8;
   }
@@ -101,6 +105,8 @@ export function computeImpactScore(hub) {
     cnci = 17;
   } else if (hub.tier === "deeptech") {
     cnci = 15;
+  } else if (nirfRankNum != null) {
+    cnci = nirfRankNum <= 10 ? 15 : nirfRankNum <= 30 ? 12 : nirfRankNum <= 100 ? 10 : 8;
   } else {
     cnci = 7;
   }
@@ -112,6 +118,7 @@ export function computeImpactScore(hub) {
   else if (hub.tier === "deeptech") infra = 12;
   else if (hub.group === "lab" || hub.entityType === "lab") infra = 8;
   else if (hub.entityType === "institute") infra = 7;
+  else if (nirfRankNum != null && nirfRankNum <= 25) infra = 8;
   else infra = 5;
 
   // International & cross-disciplinary collaboration

@@ -5,7 +5,7 @@
  * - Always bypasses /api/* auth/account endpoints and /_diag
  */
 
-const APP_CACHE = "rabbit-hole-app-v43";
+const APP_CACHE = "rabbit-hole-app-v44";
 const TILE_CACHE = "world-physics-tiles-v1";
 
 const PRECACHE_TILES = (() => {
@@ -68,6 +68,7 @@ const PRECACHE_APP = [
   "./data/stem/rabbit_trails.json",
   "./data/shanghai_2026.json",
   "./data/shanghai_extra_hubs.json",
+  "./data/nirf_india.json",
   "./data/collaborations.json",
   "./data/packs/manifest.json"
 ];

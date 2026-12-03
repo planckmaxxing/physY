@@ -116,6 +116,8 @@ function normalizeHub(raw, tier = "scraped") {
     summary: raw.summary || "Indexed global research institution.",
     nobel: raw.nobel || raw.awards || "",
     shanghai: raw.shanghai || "",
+    nirf: raw.nirf || null,
+    nirfBadge: raw.nirfBadge || "",
     funding: raw.funding || "",
     visa: raw.visa || "",
     stages: raw.stages ? buildDefaultStages(raw.stages) : null,
@@ -316,20 +318,35 @@ export async function loadAllDatasets({ onCoreReady } = {}) {
   rebuildIndexes();
   onCoreReady?.();
 
-  // Stage 2: Background merge of full 155-country index + ShanghaiRanking 2026 (ARWU + 57 GRAS subjects) + verified collaborations
-  const [scraped, shanghaiData, shanghaiExtra, collabsData, audit, ledger] = await Promise.all([
+  // Stage 2: Background merge of full 155-country index + ShanghaiRanking 2026 + NIRF India 2025 + verified collaborations
+  const [scraped, shanghaiData, shanghaiExtra, nirfIndia, collabsData, audit, ledger] = await Promise.all([
     fetchJsonSafe(f.scrapedHubs),
     fetchJsonSafe(f.shanghai2026),
     fetchJsonSafe(f.shanghaiExtraHubs),
+    fetchJsonSafe(f.nirfIndia),
     fetchJsonSafe(f.collaborations),
     fetchJsonSafe(f.verificationReport),
     fetchJsonSafe(f.provenanceLedger)
   ]);
   if (scraped?.hubs) mergeHubs(scraped.hubs, "scraped");
   if (shanghaiExtra?.hubs) mergeHubs(shanghaiExtra.hubs, "shanghai");
+  if (nirfIndia?.hubs) mergeHubs(nirfIndia.hubs, "nirf");
   if (shanghaiData) initShanghaiData(shanghaiData);
   if (audit) store.verificationReport = audit;
   if (ledger) store.provenanceLedger = ledger;
+
+  if (nirfIndia?.matchedExisting) {
+    rebuildIndexes();
+    for (const [hubId, nirfMeta] of Object.entries(nirfIndia.matchedExisting)) {
+      const existing = store.hubsById.get(hubId);
+      if (existing && !existing.nirf) {
+        existing.nirf = nirfMeta;
+        if (nirfMeta.bestCategory && nirfMeta.bestRank != null) {
+          existing.nirfBadge = `NIRF 2025 ${nirfMeta.bestCategory} #${nirfMeta.bestRank}`;
+        }
+      }
+    }
+  }
 
   attachImpactScores(store.hubs);
   rebuildIndexes();
@@ -551,6 +568,8 @@ export function universalSearch(query, limit = 14) {
         scoreMatch(h.sector, q) +
         scoreMatch(h.discipline, q) * 0.9 +
         scoreMatch(h.branch, q) * 0.8 +
+        scoreMatch(h.nirfBadge, q) * 1.1 +
+        scoreMatch(h.sourceApi, q) * 0.6 +
         scoreMatch(h.nobel, q) * 0.6 +
         scoreMatch(h.summary, q) * 0.4;
       if (sc > 0 && (h.tier === "flagship" || h.tier === "stem")) sc += 16;

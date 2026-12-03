@@ -839,16 +839,24 @@ async function loadAllSources() {
   const [
     shanghaiExtraRaw,
     shanghai2026Raw,
+    nirfIndiaRaw,
     collaborationsRaw
   ] = await Promise.all([
     readJsonSafe(path.join(DATA_DIR, "shanghai_extra_hubs.json")),
     readJsonSafe(path.join(DATA_DIR, "shanghai_2026.json")),
+    readJsonSafe(path.join(DATA_DIR, "nirf_india.json")),
     readJsonSafe(path.join(DATA_DIR, "collaborations.json"))
   ]);
 
   const shanghaiExtraHubs = extractArray(shanghaiExtraRaw, ["hubs", "items"]).map((h) => ({
     ...h,
     tier: h.tier || "shanghai",
+    discipline: classifyItemDiscipline(h, "engineering")
+  }));
+
+  const nirfIndiaHubs = extractArray(nirfIndiaRaw, ["hubs", "items"]).map((h) => ({
+    ...h,
+    tier: h.tier || "nirf",
     discipline: classifyItemDiscipline(h, "engineering")
   }));
 
@@ -860,7 +868,8 @@ async function loadAllSources() {
     ...chemEarthEngHubs,
     ...extraStemHubs,
     ...physicsScrapedHubs,
-    ...shanghaiExtraHubs
+    ...shanghaiExtraHubs,
+    ...nirfIndiaHubs
   ]);
 
   // Timeline events

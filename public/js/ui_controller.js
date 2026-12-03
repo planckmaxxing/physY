@@ -1372,10 +1372,25 @@ export function selectHubNode(id, fly = true, opts = {}) {
     }
   }
 
-  // Concise project links (max 2)
+  // Concise project & NIRF ranking chips
   const extra = document.getElementById("card-extra-chips");
   if (extra) {
     const chips = [];
+    if (node.nirf && node.nirf.ranks) {
+      const catNames = {
+        overall: "Overall", university: "University", college: "College",
+        engineering: "Engineering", research: "Research", medical: "Medical",
+        pharmacy: "Pharmacy", management: "Management", architecture: "Architecture",
+        agriculture: "Agriculture", law: "Law", dental: "Dental", innovation: "Innovation"
+      };
+      const nirfEntries = Object.entries(node.nirf.ranks).slice(0, 3);
+      for (const [cat, info] of nirfEntries) {
+        const lbl = catNames[cat] || cat;
+        const rk = `#${info.rank}`;
+        const sc = info.score != null ? ` · ${Number(info.score).toFixed(1)}` : "";
+        chips.push(`<span class="px-3 py-1 rounded-full text-[12.5px] bg-white/[0.07] border border-white/12 text-neutral-200 whitespace-nowrap inline-block" title="MoE NIRF India Rankings 2025">NIRF 2025 ${esc(lbl)} ${esc(rk)}${esc(sc)}</span>`);
+      }
+    }
     for (const p of (node.projects || []).slice(0, 2)) {
       chips.push(`<a href="${esc(p.url || node.url)}" target="_blank" rel="noopener noreferrer" class="accent-chip px-3 py-1 rounded-full text-[13px] transition truncate max-w-full inline-block">${esc(p.name)} ↗</a>`);
     }

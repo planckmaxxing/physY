@@ -57,6 +57,16 @@ const DATASET_METADATA = {
     upstreamSources: ["APS Physics Taxonomy", "arXiv Physics Categories", "Particle Data Group", "CODATA"],
     license: "Curated Taxonomy + CC0/CC-BY-SA References"
   },
+  "nirf_india.json": {
+    recordType: "Hub",
+    tier: "nirf_india",
+    upstreamSources: [
+      "MoE National Institutional Ranking Framework (NIRF) India Rankings 2025",
+      "ROR v2 Organizations API",
+      "Wikidata & Wikipedia API"
+    ],
+    license: "Public Government Ranking Data (MoE India) + CC0 (ROR v2, Wikidata)"
+  },
   "verification_report.json": {
     recordType: "AuditReport",
     tier: "verification",

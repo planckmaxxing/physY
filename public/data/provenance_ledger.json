@@ -4,15 +4,15 @@
   "schemaVersion": "2.0.0",
   "jsonSchemaDraft": "https://json-schema.org/draft/2020-12/schema",
   "schemaRef": "physalts_schema.json",
-  "generatedAt": "2026-11-29T11:23:43.681Z",
-  "merkleRootSha256": "4754c6c3e17f23c6fd173a077b12745ff25d931b5e42a6041454940cbe0f73fc",
+  "generatedAt": "2026-12-03T23:19:49.989Z",
+  "merkleRootSha256": "97a81a90fd6fdfe2f3682819cebded3f9d0744b190024b4c6b36f1bc044014fb",
   "summary": {
-    "totalSourceFiles": 10,
-    "totalSourceBytes": 6374042,
-    "totalUnifiedRecords": 6668,
+    "totalSourceFiles": 11,
+    "totalSourceBytes": 7110428,
+    "totalUnifiedRecords": 7222,
     "totalDistinctCountries": 170,
     "byRecordType": {
-      "Hub": 6515,
+      "Hub": 7069,
       "TimelineEvent": 65,
       "SpaceMission": 36,
       "DomainCatalog": 52
@@ -33,7 +33,7 @@
       "license": "Curated Nominative Fair Use",
       "schemaVersion": "2.0.0",
       "datasetVersion": "1.0",
-      "modifiedAt": "2026-11-29T11:22:37.539Z"
+      "modifiedAt": "2026-11-24T23:01:41.950Z"
     },
     {
       "file": "curated_flagships.json",
@@ -52,7 +52,7 @@
       "license": "Curated Nominative Fair Use + CC-BY-SA Reference Metadata",
       "schemaVersion": "2.0.0",
       "datasetVersion": "2.0",
-      "modifiedAt": "2026-11-29T11:22:37.540Z"
+      "modifiedAt": "2026-11-25T03:14:12.808Z"
     },
     {
       "file": "domains_catalog.json",
@@ -71,7 +71,7 @@
       "license": "Curated Taxonomy + CC0/CC-BY-SA References",
       "schemaVersion": "2.0.0",
       "datasetVersion": "2.0",
-      "modifiedAt": "2026-11-29T11:22:37.540Z"
+      "modifiedAt": "2026-11-23T21:51:51.385Z"
     },
     {
       "file": "history_timeline.json",
@@ -89,7 +89,25 @@
       "license": "Curated Factual Chronology + CC-BY-SA Reference Links",
       "schemaVersion": "2.0.0",
       "datasetVersion": "2.0",
-      "modifiedAt": "2026-11-29T11:22:37.540Z"
+      "modifiedAt": "2026-11-23T20:53:18.144Z"
+    },
+    {
+      "file": "nirf_india.json",
+      "sha256": "c51eced0959e64f353296e78887b01003da094afc15c41091b82f9cfeb1d3478",
+      "byteSize": 736386,
+      "recordType": "Hub",
+      "tier": "nirf_india",
+      "recordCount": 554,
+      "distinctCountries": 1,
+      "upstreamSources": [
+        "MoE National Institutional Ranking Framework (NIRF) India Rankings 2025",
+        "ROR v2 Organizations API",
+        "Wikidata & Wikipedia API"
+      ],
+      "license": "Public Government Ranking Data (MoE India) + CC0 (ROR v2, Wikidata)",
+      "schemaVersion": "2.0.0",
+      "datasetVersion": null,
+      "modifiedAt": "2026-12-03T23:19:49.439Z"
     },
     {
       "file": "physics_hubs.json",
@@ -106,7 +124,7 @@
       "license": "CC0 (OpenAlex, ROR v2)",
       "schemaVersion": "2.0.0",
       "datasetVersion": null,
-      "modifiedAt": "2026-11-29T11:23:43.478Z"
+      "modifiedAt": "2026-12-03T10:09:07.291Z"
     },
     {
       "file": "private_startups.json",
@@ -125,7 +143,7 @@
       "license": "Curated Nominative Fair Use",
       "schemaVersion": "2.0.0",
       "datasetVersion": "2.0",
-      "modifiedAt": "2026-11-29T11:22:37.601Z"
+      "modifiedAt": "2026-11-23T21:54:25.568Z"
     },
     {
       "file": "shanghai_2026.json",
@@ -141,7 +159,7 @@
       "license": "Curated Nominative Fair Use",
       "schemaVersion": "2.0.0",
       "datasetVersion": null,
-      "modifiedAt": "2026-11-29T11:22:37.607Z"
+      "modifiedAt": "2026-11-24T21:36:57.794Z"
     },
     {
       "file": "shanghai_extra_hubs.json",
@@ -157,7 +175,7 @@
       "license": "Curated Nominative Fair Use",
       "schemaVersion": "2.0.0",
       "datasetVersion": null,
-      "modifiedAt": "2026-11-29T11:22:37.609Z"
+      "modifiedAt": "2026-11-24T21:36:57.814Z"
     },
     {
       "file": "space_frontier.json",
@@ -178,7 +196,7 @@
       "license": "Public Domain Agency Facts + CC-BY-SA Reference Links",
       "schemaVersion": "2.0.0",
       "datasetVersion": "2.0",
-      "modifiedAt": "2026-11-29T11:22:37.609Z"
+      "modifiedAt": "2026-11-24T23:01:41.954Z"
     },
     {
       "file": "verification_report.json",
@@ -194,7 +212,7 @@
       "license": "CC0 (Generated Audit Telemetry)",
       "schemaVersion": "2.0.0",
       "datasetVersion": null,
-      "modifiedAt": "2026-11-29T11:22:37.611Z"
+      "modifiedAt": "2026-11-25T01:21:05.706Z"
     }
   ],
   "generatedArtifacts": {
@@ -205,9 +223,9 @@
     },
     "unifiedNdjson": {
       "file": "physalts_unified.ndjson",
-      "sha256": "e7d3393d1c0ffde846bdab1d8b9ed84b519302937c9952a294d106b2bc971bdb",
-      "byteSize": 5612845,
-      "rowCount": 6668
+      "sha256": "4791b33f29a771722818a91b31425e5710fab0c17196b4b37cf3e4b98a451b7c",
+      "byteSize": 6206839,
+      "rowCount": 7222
     }
   }
 }

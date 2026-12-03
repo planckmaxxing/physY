@@ -38,6 +38,7 @@ export const SUBJECT_CONFIG = {
     rabbitTrails: "./data/stem/rabbit_trails.json",
     shanghai2026: "./data/shanghai_2026.json",
     shanghaiExtraHubs: "./data/shanghai_extra_hubs.json",
+    nirfIndia: "./data/nirf_india.json",
     collaborations: "./data/collaborations.json"
   }
 };
