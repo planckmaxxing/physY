@@ -617,15 +617,9 @@ function setupWebGLVectorLayers() {
     source: "physics-hubs",
     filter: ["has", "point_count"],
     paint: {
-      "circle-color": [
-        "interpolate", ["linear"], ["get", "point_count"],
-        2, "rgba(56, 189, 248, 0.24)",
-        25, "rgba(129, 140, 248, 0.26)",
-        120, "rgba(192, 132, 252, 0.28)",
-        500, "rgba(244, 114, 182, 0.30)"
-      ],
-      "circle-radius": ["step", ["get", "point_count"], 22, 15, 27, 60, 33, 150, 39],
-      "circle-blur": 0.65
+      "circle-color": "rgba(255, 255, 255, 0.08)",
+      "circle-radius": ["step", ["get", "point_count"], 20, 15, 25, 60, 30, 150, 35],
+      "circle-blur": 0.75
     }
   });
 
@@ -635,16 +629,10 @@ function setupWebGLVectorLayers() {
     source: "physics-hubs",
     filter: ["has", "point_count"],
     paint: {
-      "circle-color": [
-        "interpolate", ["linear"], ["get", "point_count"],
-        2, "rgba(26, 74, 138, 0.88)",
-        25, "rgba(67, 56, 168, 0.88)",
-        120, "rgba(116, 42, 148, 0.88)",
-        500, "rgba(154, 46, 88, 0.90)"
-      ],
+      "circle-color": "rgba(10, 14, 22, 0.28)",
       "circle-radius": ["step", ["get", "point_count"], 16, 15, 20, 60, 24, 150, 28],
-      "circle-stroke-width": 1.35,
-      "circle-stroke-color": "rgba(255, 255, 255, 0.72)"
+      "circle-stroke-width": 1.15,
+      "circle-stroke-color": "rgba(255, 255, 255, 0.52)"
     }
   });
 
@@ -1258,62 +1246,57 @@ function initGlobeHudOverlay() {
           ctx.save();
           ctx.globalAlpha = isHov ? 1 : depthAlpha;
 
-          // Spectral optical prism ramp mapped smoothly by log cluster density (cyan-blue -> indigo-violet -> rose-amber)
-          const specT = isStack
-            ? 0.82
-            : Math.max(0, Math.min(1, (Math.log10(Math.max(2, count)) - 0.3) / 2.85));
-          const hueCenter = 206 + specT * 142; // 206° (cerulean-cyan) -> 275° (violet) -> 348° (crimson-rose)
-          const h0 = (hueCenter - 34 + 360) % 360;
-          const h1 = hueCenter % 360;
-          const h2 = (hueCenter + 34) % 360;
-
-          // Soft radial spectral outer aura fading smoothly to transparent
-          const glowR = radius + (isHov ? 11 : 7);
-          const halo = ctx.createRadialGradient(x, y, radius * 0.75, x, y, glowR);
-          halo.addColorStop(0, `hsla(${h1}, 82%, 62%, ${isHov ? 0.42 : 0.28})`);
-          halo.addColorStop(0.55, `hsla(${h2}, 78%, 54%, ${isHov ? 0.18 : 0.10})`);
-          halo.addColorStop(1, `hsla(${h2}, 78%, 50%, 0)`);
+          // Whisper-soft outer feathered halo fading cleanly into the globe surface
+          const glowR = radius + (isHov ? 10 : 6);
+          const halo = ctx.createRadialGradient(x, y, radius * 0.82, x, y, glowR);
+          halo.addColorStop(0, isStack
+            ? `rgba(184, 92, 92, ${isHov ? 0.24 : 0.14})`
+            : `rgba(255, 255, 255, ${isHov ? 0.16 : 0.08})`);
+          halo.addColorStop(1, "rgba(255, 255, 255, 0)");
           ctx.beginPath();
           ctx.arc(x, y, glowR, 0, Math.PI * 2);
           ctx.fillStyle = halo;
           ctx.fill();
 
-          // Diagonal 3-stop spectral fade fill inside the circle (deep jewel luminance for crisp white numbers)
-          const ang = -Math.PI * 0.25;
-          const dx = Math.cos(ang) * radius;
-          const dy = Math.sin(ang) * radius;
-          const specGrad = ctx.createLinearGradient(x - dx, y - dy, x + dx, y + dy);
-          const litBoost = isHov ? 7 : 0;
-          specGrad.addColorStop(0, `hsla(${h0}, 76%, ${34 + litBoost}%, 0.90)`);
-          specGrad.addColorStop(0.52, `hsla(${h1}, 72%, ${38 + litBoost}%, 0.90)`);
-          specGrad.addColorStop(1, `hsla(${h2}, 76%, ${42 + litBoost}%, 0.90)`);
-
+          // Subtle translucent radial fade letting the actual globe colors behind the circle show through
+          // Softly darker only right behind the numeral for legibility over bright sand/ice, feathering out cleanly
+          const lens = ctx.createRadialGradient(x, y, 0, x, y, radius);
+          if (isStack) {
+            lens.addColorStop(0, isHov ? "rgba(26, 14, 16, 0.50)" : "rgba(22, 12, 14, 0.42)");
+            lens.addColorStop(0.62, isHov ? "rgba(26, 14, 16, 0.30)" : "rgba(22, 12, 14, 0.24)");
+            lens.addColorStop(1, isHov ? "rgba(184, 92, 92, 0.16)" : "rgba(160, 70, 70, 0.10)");
+          } else {
+            lens.addColorStop(0, isHov ? "rgba(8, 12, 18, 0.46)" : "rgba(8, 12, 18, 0.36)");
+            lens.addColorStop(0.62, isHov ? "rgba(8, 12, 18, 0.26)" : "rgba(8, 12, 18, 0.18)");
+            lens.addColorStop(1, isHov ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.05)");
+          }
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = specGrad;
+          ctx.fillStyle = lens;
           ctx.fill();
 
-          // Subtle upper-left specular glass sheen for depth
+          // Delicate upper-left optical glass specular reflection (subtle prism-glass feel)
           const sheen = ctx.createRadialGradient(
-            x - radius * 0.32, y - radius * 0.34, radius * 0.08,
-            x, y, radius
+            x - radius * 0.36, y - radius * 0.38, radius * 0.04,
+            x - radius * 0.12, y - radius * 0.12, radius * 0.95
           );
-          sheen.addColorStop(0, "rgba(255, 255, 255, 0.22)");
-          sheen.addColorStop(0.55, "rgba(255, 255, 255, 0.03)");
-          sheen.addColorStop(1, "rgba(0, 0, 0, 0.18)");
+          sheen.addColorStop(0, "rgba(255, 255, 255, 0.18)");
+          sheen.addColorStop(0.45, "rgba(255, 255, 255, 0.03)");
+          sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
           ctx.fillStyle = sheen;
           ctx.fill();
 
-          // Delicate translucent rim stroke
-          ctx.lineWidth = isHov ? 2.1 : isStack ? 1.7 : 1.25;
-          ctx.strokeStyle = isHov
-            ? "rgba(255, 255, 255, 0.96)"
-            : `hsla(${h0}, 65%, 86%, 0.68)`;
+          // Hairline translucent ring edge
+          ctx.lineWidth = isHov ? 1.8 : isStack ? 1.45 : 1.05;
+          ctx.strokeStyle = isStack
+            ? (isHov ? "rgba(255, 255, 255, 0.92)" : "rgba(212, 120, 120, 0.68)")
+            : (isHov ? "rgba(255, 255, 255, 0.92)" : "rgba(255, 255, 255, 0.48)");
           ctx.stroke();
 
+          // Crisp white numeral with soft dark contrast halo so it reads cleanly over ocean, Sahara, and Antarctica
           ctx.fillStyle = "#ffffff";
-          ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-          ctx.shadowBlur = 3;
+          ctx.shadowColor = "rgba(0, 0, 0, 0.78)";
+          ctx.shadowBlur = 5;
           ctx.shadowOffsetY = 1;
           const fontPx = Math.max(10, Math.round(13 * (is3D ? (0.78 + 0.22 * depthT) : 1)));
           ctx.font = `600 ${fontPx}px ${FONT_STACK}`;
