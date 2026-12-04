@@ -4,21 +4,43 @@
   "schemaVersion": "2.0.0",
   "jsonSchemaDraft": "https://json-schema.org/draft/2020-12/schema",
   "schemaRef": "physalts_schema.json",
-  "generatedAt": "2026-12-03T23:19:49.989Z",
-  "merkleRootSha256": "97a81a90fd6fdfe2f3682819cebded3f9d0744b190024b4c6b36f1bc044014fb",
+  "generatedAt": "2026-12-04T07:20:15.559Z",
+  "merkleRootSha256": "477889b347eddf9a328445f42643f2eadf031d89d4d21188e73e61845227ddf3",
   "summary": {
-    "totalSourceFiles": 11,
-    "totalSourceBytes": 7110428,
-    "totalUnifiedRecords": 7222,
-    "totalDistinctCountries": 170,
+    "totalSourceFiles": 12,
+    "totalSourceBytes": 7291198,
+    "totalUnifiedRecords": 7380,
+    "totalDistinctCountries": 171,
     "byRecordType": {
-      "Hub": 7069,
+      "Hub": 7227,
       "TimelineEvent": 65,
       "SpaceMission": 36,
       "DomainCatalog": 52
     }
   },
   "datasets": [
+    {
+      "file": "agency_centers.json",
+      "sha256": "fead8356b6f8a21ad0b5e5508b8dc663da52742a61baee99ee7af84e70f71b75",
+      "byteSize": 180770,
+      "recordType": "Hub",
+      "tier": "agency",
+      "recordCount": 158,
+      "distinctCountries": 35,
+      "upstreamSources": [
+        "NASA Centers and Facilities Directory (nasa.gov)",
+        "ESA Establishments & ESTRACK Ground Stations (esa.int)",
+        "European Union Institutions, JRC Sites & Decentralised Agencies (europa.eu)",
+        "United Nations System Directory & Specialized Agencies (un.org)",
+        "ISRO / Department of Space Centres, Units & Autonomous Bodies (isro.gov.in)",
+        "DLR Locations and Offices Directory (dlr.de)",
+        "Wikipedia & Wikidata P625 Geographic Verification"
+      ],
+      "license": "Public Agency Directories + CC0 (Wikidata) + CC-BY-SA Reference Links",
+      "schemaVersion": "2.0.0",
+      "datasetVersion": null,
+      "modifiedAt": "2026-12-04T07:18:05.081Z"
+    },
     {
       "file": "collaborations.json",
       "sha256": "64642d74d094dd5e69957ce20aa158fad7891a6158c643495f94efdf1d414185",
@@ -223,9 +245,9 @@
     },
     "unifiedNdjson": {
       "file": "physalts_unified.ndjson",
-      "sha256": "4791b33f29a771722818a91b31425e5710fab0c17196b4b37cf3e4b98a451b7c",
-      "byteSize": 6206839,
-      "rowCount": 7222
+      "sha256": "fd6bcf0f26c6199cdbd333d03851bd2df16a9ca78f216850eef28a260360b6dd",
+      "byteSize": 6371675,
+      "rowCount": 7380
     }
   }
 }

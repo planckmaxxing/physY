@@ -39,6 +39,7 @@ export const SUBJECT_CONFIG = {
     shanghai2026: "./data/shanghai_2026.json",
     shanghaiExtraHubs: "./data/shanghai_extra_hubs.json",
     nirfIndia: "./data/nirf_india.json",
+    agencyCenters: "./data/agency_centers.json",
     collaborations: "./data/collaborations.json"
   }
 };

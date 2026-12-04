@@ -67,6 +67,20 @@ const DATASET_METADATA = {
     ],
     license: "Public Government Ranking Data (MoE India) + CC0 (ROR v2, Wikidata)"
   },
+  "agency_centers.json": {
+    recordType: "Hub",
+    tier: "agency",
+    upstreamSources: [
+      "NASA Centers and Facilities Directory (nasa.gov)",
+      "ESA Establishments & ESTRACK Ground Stations (esa.int)",
+      "European Union Institutions, JRC & Decentralised Agencies (europa.eu)",
+      "United Nations System & Specialized Agencies (un.org)",
+      "ISRO / Department of Space Centres & Autonomous Bodies (isro.gov.in)",
+      "DLR German Aerospace Center Locations & Offices (dlr.de)",
+      "Wikidata & Wikipedia API"
+    ],
+    license: "Public Agency Directories + CC0 (Wikidata) + CC-BY-SA Reference Links"
+  },
   "verification_report.json": {
     recordType: "AuditReport",
     tier: "verification",

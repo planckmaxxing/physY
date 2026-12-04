@@ -32,7 +32,8 @@ const DATASET_SPECS = [
   { file: "domains_catalog.json", checkAllLinks: true, requireCoords: false },
   { file: "private_startups.json", checkAllLinks: true, requireCoords: false },
   { file: "physics_hubs.json", checkAllLinks: false, requireCoords: true },
-  { file: "nirf_india.json", checkAllLinks: false, requireCoords: true }
+  { file: "nirf_india.json", checkAllLinks: false, requireCoords: true },
+  { file: "agency_centers.json", checkAllLinks: false, requireCoords: true }
 ];
 
 const MOJIBAKE_RE =

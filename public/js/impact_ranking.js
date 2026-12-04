@@ -66,6 +66,8 @@ function scoreAwards(hub) {
     }
   } else if (pts === 0 && hub.tier === "deeptech") {
     pts = 8;
+  } else if (pts === 0 && hub.tier === "agency") {
+    pts = 8;
   }
 
   return Math.min(30, Math.round(pts));
@@ -88,6 +90,8 @@ export function computeImpactScore(hub) {
     output = Math.min(25, Math.max(2, Math.round(((Math.log10(citations + 10) - 2) / 5.6) * 25)));
   } else if (hub.tier === "flagship" || hub.tier === "stem") {
     output = 19;
+  } else if (hub.tier === "agency") {
+    output = 17;
   } else if (hub.tier === "deeptech") {
     output = 16;
   } else if (nirfRankNum != null) {
@@ -103,6 +107,8 @@ export function computeImpactScore(hub) {
     cnci = Math.min(20, Math.max(3, Math.round((Math.log2(ratio + 1) / Math.log2(65)) * 20)));
   } else if (hub.tier === "flagship" || hub.tier === "stem") {
     cnci = 17;
+  } else if (hub.tier === "agency") {
+    cnci = 15;
   } else if (hub.tier === "deeptech") {
     cnci = 15;
   } else if (nirfRankNum != null) {
@@ -115,6 +121,7 @@ export function computeImpactScore(hub) {
   let infra = 0;
   if (hub.tier === "flagship") infra = 15;
   else if (hub.tier === "stem") infra = 14;
+  else if (hub.tier === "agency") infra = 13;
   else if (hub.tier === "deeptech") infra = 12;
   else if (hub.group === "lab" || hub.entityType === "lab") infra = 8;
   else if (hub.entityType === "institute") infra = 7;
@@ -123,7 +130,7 @@ export function computeImpactScore(hub) {
 
   // International & cross-disciplinary collaboration
   const deg = getArcDegree(hub.id) + (Array.isArray(hub.rabbitLinks) ? hub.rabbitLinks.length : 0);
-  const collab = Math.min(10, deg > 0 ? Math.min(10, 4 + deg * 2) : (hub.tier === "flagship" || hub.tier === "stem" ? 6 : 3));
+  const collab = Math.min(10, deg > 0 ? Math.min(10, 4 + deg * 2) : (hub.tier === "flagship" || hub.tier === "stem" || hub.tier === "agency" ? 6 : 3));
 
   const total = Math.min(100, awards + output + cnci + infra + collab);
   const tierLabel =

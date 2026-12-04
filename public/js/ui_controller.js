@@ -1372,10 +1372,14 @@ export function selectHubNode(id, fly = true, opts = {}) {
     }
   }
 
-  // Concise project & NIRF ranking chips
+  // Concise agency, NIRF ranking & project chips
   const extra = document.getElementById("card-extra-chips");
   if (extra) {
     const chips = [];
+    if (node.agencyBadge) {
+      const agTitle = node.agencyFull || node.agency || "Official Agency Center";
+      chips.push(`<span class="px-3 py-1 rounded-full text-[12.5px] bg-white/[0.07] border border-white/12 text-neutral-200 whitespace-nowrap inline-block" title="${esc(agTitle)}">${esc(node.agencyBadge)}</span>`);
+    }
     if (node.nirf && node.nirf.ranks) {
       const catNames = {
         overall: "Overall", university: "University", college: "College",

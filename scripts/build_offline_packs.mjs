@@ -840,11 +840,13 @@ async function loadAllSources() {
     shanghaiExtraRaw,
     shanghai2026Raw,
     nirfIndiaRaw,
+    agencyCentersRaw,
     collaborationsRaw
   ] = await Promise.all([
     readJsonSafe(path.join(DATA_DIR, "shanghai_extra_hubs.json")),
     readJsonSafe(path.join(DATA_DIR, "shanghai_2026.json")),
     readJsonSafe(path.join(DATA_DIR, "nirf_india.json")),
+    readJsonSafe(path.join(DATA_DIR, "agency_centers.json")),
     readJsonSafe(path.join(DATA_DIR, "collaborations.json"))
   ]);
 
@@ -860,6 +862,12 @@ async function loadAllSources() {
     discipline: classifyItemDiscipline(h, "engineering")
   }));
 
+  const agencyCenterHubs = extractArray(agencyCentersRaw, ["hubs", "items"]).map((h) => ({
+    ...h,
+    tier: h.tier || "agency",
+    discipline: classifyItemDiscipline(h, "engineering")
+  }));
+
   const allHubs = dedupeHubs([
     ...physicsCuratedHubs,
     ...aiCsHubs,
@@ -867,6 +875,7 @@ async function loadAllSources() {
     ...bioMedHubs,
     ...chemEarthEngHubs,
     ...extraStemHubs,
+    ...agencyCenterHubs,
     ...physicsScrapedHubs,
     ...shanghaiExtraHubs,
     ...nirfIndiaHubs

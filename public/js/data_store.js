@@ -118,6 +118,10 @@ function normalizeHub(raw, tier = "scraped") {
     shanghai: raw.shanghai || "",
     nirf: raw.nirf || null,
     nirfBadge: raw.nirfBadge || "",
+    agency: raw.agency || "",
+    agencyFull: raw.agencyFull || "",
+    agencyRole: raw.agencyRole || "",
+    agencyBadge: raw.agencyBadge || "",
     funding: raw.funding || "",
     visa: raw.visa || "",
     stages: raw.stages ? buildDefaultStages(raw.stages) : null,
@@ -211,9 +215,11 @@ export function mergeOfflinePackPayload(pack) {
   let added = 0;
   if (Array.isArray(pack.hubs)) {
     const curated = pack.hubs.filter(h => h.tier === "flagship" || h.tier === "stem" || h.tier === "deeptech" || h.pinned);
-    const shanghaiExtra = pack.hubs.filter(h => h.tier === "shanghai" && !curated.includes(h));
-    const rest = pack.hubs.filter(h => !curated.includes(h) && !shanghaiExtra.includes(h));
+    const agencyHubs = pack.hubs.filter(h => h.tier === "agency" && !curated.includes(h));
+    const shanghaiExtra = pack.hubs.filter(h => h.tier === "shanghai" && !curated.includes(h) && !agencyHubs.includes(h));
+    const rest = pack.hubs.filter(h => !curated.includes(h) && !agencyHubs.includes(h) && !shanghaiExtra.includes(h));
     added += mergeHubs(curated, "stem");
+    added += mergeHubs(agencyHubs, "agency");
     added += mergeHubs(shanghaiExtra, "shanghai");
     added += mergeHubs(rest, "scraped");
   }
@@ -256,18 +262,33 @@ async function fetchJsonSafe(url) {
   }
 }
 
+function hydrateAgencyMatches(agencyData) {
+  if (!agencyData?.matchedExisting) return;
+  for (const [hubId, agMeta] of Object.entries(agencyData.matchedExisting)) {
+    const existing = store.hubsById.get(hubId);
+    if (!existing) continue;
+    if (!existing.agency) existing.agency = agMeta.agency || "";
+    if (!existing.agencyFull) existing.agencyFull = agMeta.agencyFull || "";
+    if (!existing.agencyRole) existing.agencyRole = agMeta.agencyRole || "";
+    if (!existing.agencyBadge) existing.agencyBadge = agMeta.agencyBadge || "";
+    if (!existing.url && agMeta.url) existing.url = agMeta.url;
+    if (!existing.wiki && agMeta.wiki) existing.wiki = agMeta.wiki;
+  }
+}
+
 export async function loadAllDatasets({ onCoreReady } = {}) {
   const f = SUBJECT_CONFIG.dataFiles;
 
-  // Stage 1: Instant core load (flagships + all STEM/AI hubs + startups + timelines + space + domains + rabbit trails)
+  // Stage 1: Instant core load (flagships + all STEM/AI hubs + agency centers + startups + timelines + space + domains + rabbit trails)
   // Heavy Stage-2 datasets (6,700+ global index + ShanghaiRanking 2026) are deferred until AFTER onCoreReady()
   // so first paint & satellite globe tiles never compete for cellular bandwidth.
   const [
-    flagships, startups, history, space, domains,
+    flagships, agencyCenters, startups, history, space, domains,
     stemAiCs, stemMath, stemBioMed, stemChemEarthEng, stemEngineering, stemPolar,
     stemTimeline, stemDomains, rabbitTrails, offlinePacks
   ] = await Promise.all([
     fetchJsonSafe(f.flagships),
+    fetchJsonSafe(f.agencyCenters),
     fetchJsonSafe(f.privateStartups),
     fetchJsonSafe(f.historyTimeline),
     fetchJsonSafe(f.spaceFrontier),
@@ -291,6 +312,7 @@ export async function loadAllDatasets({ onCoreReady } = {}) {
   if (stemChemEarthEng?.hubs) mergeHubs(stemChemEarthEng.hubs, "stem");
   if (stemEngineering?.hubs) mergeHubs(stemEngineering.hubs, "stem");
   if (stemPolar?.hubs) mergeHubs(stemPolar.hubs, "stem");
+  if (agencyCenters?.hubs) mergeHubs(agencyCenters.hubs, "agency");
   if (startups?.hubs) mergeHubs(startups.hubs, "deeptech");
   const localCustom = loadLocalCustomNodes();
   if (localCustom.length) mergeHubs(localCustom, "custom");
@@ -314,6 +336,8 @@ export async function loadAllDatasets({ onCoreReady } = {}) {
     mergeOfflinePackPayload(pack);
   }
 
+  rebuildIndexes();
+  hydrateAgencyMatches(agencyCenters);
   attachImpactScores(store.hubs);
   rebuildIndexes();
   onCoreReady?.();
@@ -335,8 +359,9 @@ export async function loadAllDatasets({ onCoreReady } = {}) {
   if (audit) store.verificationReport = audit;
   if (ledger) store.provenanceLedger = ledger;
 
+  rebuildIndexes();
+  hydrateAgencyMatches(agencyCenters);
   if (nirfIndia?.matchedExisting) {
-    rebuildIndexes();
     for (const [hubId, nirfMeta] of Object.entries(nirfIndia.matchedExisting)) {
       const existing = store.hubsById.get(hubId);
       if (existing && !existing.nirf) {
@@ -561,11 +586,16 @@ export function universalSearch(query, limit = 14) {
 
   const hubs = store.hubs
     .map(h => {
+      const ag = (h.agency || "").toLowerCase();
+      const agencyExact = ag && (ag === q || (q.length >= 3 && ag.startsWith(q))) ? 220 : 0;
       let sc =
+        agencyExact +
         scoreMatch(h.name, q) * 2 +
         scoreMatch(h.country, q) * 1.5 +
         scoreMatch(h.city, q) +
         scoreMatch(h.sector, q) +
+        scoreMatch(h.agencyFull, q) * 1.1 +
+        scoreMatch(h.agencyBadge, q) * 1.2 +
         scoreMatch(h.discipline, q) * 0.9 +
         scoreMatch(h.branch, q) * 0.8 +
         scoreMatch(h.nirfBadge, q) * 1.1 +
@@ -573,6 +603,7 @@ export function universalSearch(query, limit = 14) {
         scoreMatch(h.nobel, q) * 0.6 +
         scoreMatch(h.summary, q) * 0.4;
       if (sc > 0 && (h.tier === "flagship" || h.tier === "stem")) sc += 16;
+      if (sc > 0 && h.tier === "agency") sc += 14;
       if (sc > 0 && h.tier === "deeptech") sc += 10;
       if (sc > 0 && h.impactScore) sc += h.impactScore * 0.18;
       return { item: h, sc };
